@@ -351,7 +351,7 @@ var e = {
 			baseFromSpec: "headerBaseResponsive",
 			"instructions-type": [{
 				type: "single",
-				key: "buildHeaderNavItemTemplateResponsive"
+				key: "buildHeaderNavItemsResponsive"
 			}]
 		}
 	}
