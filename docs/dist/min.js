@@ -354,10 +354,18 @@ var e = {
 				key: "buildHeaderNavItemsResponsive"
 			}]
 		}
-	}
+	},
+	htmlPage: { bs5: {
+		baseFromSpec: "htmlBoilerplate",
+		instructions: ["insertMenuById"],
+		"instructions-type": [{
+			type: "single",
+			key: "insertMenuById"
+		}]
+	} }
 }, t = {
 	name: "declarative-definitions",
-	version: "1.11.1"
+	version: "1.12.1"
 }, n = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.definitions = {
 		meta: t,
