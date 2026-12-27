@@ -36,7 +36,7 @@ const renderButtons = (instructionTypes) => {
     });
 };
 
-export const createActions = (editorInstances) => ({
+export const createActions = (editorInstances, definitions) => ({
     clearInstructionTypeButtons: () => {
         renderButtons([]);
     },
@@ -46,8 +46,7 @@ export const createActions = (editorInstances) => ({
             const subKey = document.getElementById("subKeySelect")?.value?.trim();
             if (!mainKey || !subKey) return;
 
-            const definitionsJson = JSON.parse(editorInstances?.definitions?.getValue() || "{}");
-            const definition = definitionsJson?.[mainKey]?.[subKey];
+            const definition = definitions?.[mainKey]?.[subKey];
             renderButtons(definition?.["instructions-type"]);
         } catch (error) {
             console.error(error);

@@ -21,7 +21,7 @@ let jFLocalToInputshowSelectedJsonId = (inMainKey, inSubKey) => {
     };
 };
 
-const showSubKeysButton = (editorInstances) => {
+const showSubKeysButton = (editorInstances, definitions) => {
     const renderButton = document.getElementById("showSubKeysButtonId");
 
     renderButton.addEventListener("click", () => {
@@ -29,8 +29,8 @@ const showSubKeysButton = (editorInstances) => {
 
         jFLocalToInputshowSelectedJsonId(selectedValue);
 
-        const specJson = JSON.parse(editorInstances?.definitions?.getValue());
-        const mainKeyJson = specJson[selectedValue];
+        const mainKeyJson = definitions?.[selectedValue];
+        if (!mainKeyJson) return;
 
         showSubKeys(mainKeyJson);
 
@@ -56,7 +56,7 @@ let jFLocalsubKeySelect = () => {
     };
 };
 
-const showDefinitionsButton = (editorInstances) => {
+const showDefinitionsButton = (editorInstances, definitions) => {
     const renderButton = document.getElementById("showDefinitionsButtonId");
 
     renderButton.addEventListener("click", () => {
@@ -65,9 +65,8 @@ const showDefinitionsButton = (editorInstances) => {
 
         jFLocalToInputshowSelectedJsonId(selectedValue, subKeyValue);
 
-        const specJson = JSON.parse(editorInstances?.selectedJson?.getValue());
-
-        const toShowDefinition = specJson[subKeyValue];
+        const toShowDefinition = definitions?.[selectedValue]?.[subKeyValue];
+        if (!toShowDefinition) return;
 
         editorInstances.selectedJson.setValue(JSON.stringify(toShowDefinition, null, 2));
         // showSubKeys(mainKeyJson);
@@ -127,14 +126,14 @@ const openSpecBaseButton = (editorInstances) => {
     });
 };
 
-const startFunc = (editorInstances) => {
+const startFunc = (editorInstances, definitions) => {
 
-    showSubKeysButton(editorInstances);
-    showDefinitionsButton(editorInstances);
+    showSubKeysButton(editorInstances, definitions);
+    showDefinitionsButton(editorInstances, definitions);
     copyHeadingLabelButton();
     copySelectedJsonButton(editorInstances);
     openSpecBaseButton(editorInstances);
-    instructionTypeButtons(editorInstances);
+    instructionTypeButtons(editorInstances, definitions);
 };
 
 export default startFunc;
