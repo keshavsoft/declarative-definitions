@@ -1,0 +1,27 @@
+[
+  {
+    "targetId": "showSubKeysButtonId",
+    "event": "click",
+    "action": "showSubKeys"
+  },
+  {
+    "targetId": "showDefinitionsButtonId",
+    "event": "click",
+    "action": "showDefinition"
+  },
+  {
+    "targetId": "showSelectedJsonId",
+    "event": "click",
+    "action": "copyHeadingLabel"
+  },
+  {
+    "targetId": "copySelectedJsonButtonId",
+    "event": "click",
+    "action": "copySelectedJson"
+  },
+  {
+    "targetId": "openSpecBaseButtonId",
+    "event": "click",
+    "action": "openSpecBase"
+  }
+]
