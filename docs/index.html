@@ -12,50 +12,115 @@
     <header class="top">
         <div class="topin"><a class="brand" href="./index.html">KeshavSoft <span>/ definitions</span></a>
             <nav class="toplinks"><a href="./Study/">Study</a><a
-                        href="./01-the-two-levels.html">The two levels</a><a href="./02-the-common-contract.html">The
-                        contract</a><a href="./03-body-only.html">Body only</a><a href="./monaco/index.html">monaco
-                        ↗</a><a class="icon-link" href="https://github.com/keshavsoft/declarative-definitions"
-                        target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub"><svg
-                            width="18" height="18" viewBox="0 0 16 16" fill="#181717" aria-hidden="true">
-                            <path
-                                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-                        </svg></a><a class="icon-link" href="https://www.npmjs.com/package/declarative-definitions"
-                        target="_blank" rel="noopener noreferrer" aria-label="npm package" title="npm"><svg width="36"
-                            height="14" viewBox="0 0 18 7" aria-hidden="true">
-                            <path fill="#CB3837" d="M0 0h18v6H9v1H5V6H0z" />
-                            <path fill="#fff"
-                                d="M1 5h2V2h1v3h1V1H1v4zm5-4v5h2V5h2V1H6zm3 3H8V2h1v2zM11 1v4h2V2h1v3h1V2h1v3h1V1h-6z" />
-                        </svg></a></nav>
+                    href="./01-the-two-levels.html">The two levels</a><a href="./02-the-common-contract.html">The
+                    contract</a><a href="./03-body-only.html">Body only</a><a href="./monaco/">monaco
+                    ↗</a><a class="icon-link" href="https://github.com/keshavsoft/declarative-definitions"
+                    target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub"><svg
+                        width="18" height="18" viewBox="0 0 16 16" fill="#181717" aria-hidden="true">
+                        <path
+                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+                    </svg></a><a class="icon-link" href="https://www.npmjs.com/package/declarative-definitions"
+                    target="_blank" rel="noopener noreferrer" aria-label="npm package" title="npm"><svg width="36"
+                        height="14" viewBox="0 0 18 7" aria-hidden="true">
+                        <path fill="#CB3837" d="M0 0h18v6H9v1H5V6H0z" />
+                        <path fill="#fff"
+                            d="M1 5h2V2h1v3h1V1H1v4zm5-4v5h2V5h2V1H6zm3 3H8V2h1v2zM11 1v4h2V2h1v3h1V2h1v3h1V1h-6z" />
+                    </svg></a></nav>
         </div>
     </header>
     <main class="wrap">
-        <section class="hero"><span class="hero-note">A small story about a big idea</span>
-            <div class="eyebrow" style="margin-top:24px">declarative-definitions · V13 (1.13.1)</div>
+        <section class="hero"><span class="hero-note">Zero-dependency UI recipe library</span>
+            <div class="eyebrow" style="margin-top:24px">declarative-definitions · V13 (1.13.2)</div>
             <h1>A control is more than a name.<br><span class="highlight">It is a definition.</span></h1>
-            <p class="lead">A table. A select. A form. We know what these controls are. But when we build one, we still
-                need to answer a more useful question: which kind of table, and what should that particular table
-                contain?</p>
-            <p class="lead">This is the story of how definitions give that answer in a simple, consistent shape.</p>
+            <p class="lead">A table. A select. A form. Instead of burying assembly logic inside every renderer,
+                <code>declarative-definitions</code> keeps pure JSON recipes in one place—answering which starter
+                skeleton to clone and which ordered build steps to run.</p>
+            <p class="lead">This is the story of how 10 control families and 28 variations stay simple, consistent,
+                and ready for both Node and zero-build browsers.</p>
             <div class="actions"><a class="btn" href="./01-the-two-levels.html">Begin the story →</a><a
-                    class="btn secondary" href="./monaco/v1/index.html">Explore the definitions</a></div>
+                    class="btn secondary" href="./monaco/v17/raka/">Open V17 Studio</a><a
+                    class="btn secondary" href="./json/v13/definitions.json">View v13 JSON</a></div>
         </section>
+
         <section class="panel">
             <div class="eyebrow">The idea in one glance</div>
-            <h2>Three layers. One easy way to read them.</h2>
+            <h2>Three layers. One clear contract.</h2>
             <div class="flow">
                 <div class="step"><span class="num">01 · CONTROL</span><b>table</b><span class="muted small">What kind
-                        of control?</span></div>
+                        of control? (10 families)</span></div>
                 <div class="arrow">→</div>
-                <div class="step"><span class="num">02 · VARIATION</span><b>bodyOnly</b><span class="muted small">Which
-                        form of that control?</span></div>
+                <div class="step"><span class="num">02 · VARIATION</span><b>bodyOnlyNoBase</b><span
+                        class="muted small">Which exact form? (28 variations)</span></div>
                 <div class="arrow">→</div>
                 <div class="step"><span class="num">03 ·
-                        CONTRACT</span><b>baseFromSpec<br>instructions<br>options</b><span class="muted small">What
-                        describes this variation?</span></div>
+                        CONTRACT</span><b>instructions-type<br>baseFromSpec?</b><span class="muted small">Which steps
+                        run, and which skeleton starts it?</span></div>
             </div>
-            <p class="muted">The first layer names the control. The second names a particular variation. Every variation
-                then follows the same third-layer contract.</p>
+            <p class="muted">Every variation defines <code>instructions-type</code> (28/28). Most start from a
+                <code>baseFromSpec</code> skeleton (27/28)—while <code>v13</code> adds
+                <code>table.bodyOnlyNoBase</code> to show how omitting it starts from an empty canvas. Older consumers
+                can still read the parallel <code>instructions</code> list (26/28).</p>
         </section>
+
+        <section class="panel">
+            <div class="eyebrow">Where it fits in the pipeline</div>
+            <h2>Recipes sit between catalogs and the runner.</h2>
+            <div class="flow">
+                <div class="step"><span class="num">INPUT CATALOGS</span><b>spec-base + instructions</b><span
+                        class="muted small">Starter skeletons plus single &amp; multi build steps</span></div>
+                <div class="arrow">→</div>
+                <div class="step"><span class="num">THIS REPO</span><b>definitions.json</b><span
+                        class="muted small">Single source of truth naming the combination</span></div>
+                <div class="arrow">→</div>
+                <div class="step"><span class="num">EXECUTION</span><b>run-instructions</b><span
+                        class="muted small">Compiles each recipe into a full JSON UI spec</span></div>
+            </div>
+            <pre class="code">{
+  "instructions-type": [
+    {
+      "type": "single",
+      "key": "buildBody"
+    }
+  ]
+}</pre>
+            <p class="muted small" style="margin-top:12px;margin-bottom:0"><strong>v13 highlight
+                    (<code>table.bodyOnlyNoBase</code>):</strong> omits <code>baseFromSpec</code> so
+                <code>json-renderers-run-instructions</code> (<code>v25+</code>) starts from an empty <code>[]</code>
+                canvas and emits pure <code>&lt;tr&gt;</code> rows with zero nested <code>&lt;table&gt;</code>.</p>
+        </section>
+
+        <section style="margin:30px 0">
+            <div class="eyebrow">Three ways to consume v13</div>
+            <h2>Same JSON everywhere.</h2>
+            <div class="grid">
+                <div class="tile"><span class="num">01 · NPM / ESM</span>
+                    <h3>Package import</h3>
+                    <p><code>npm install declarative-definitions</code> and import <code>definitions</code> directly in
+                        Node or bundlers.</p>
+                </div>
+                <a class="tile" href="./json/v13/definitions.json"><span class="num">02 · LIVE JSON</span>
+                    <h3>GitHub Pages URL</h3>
+                    <p>Fetch or dynamically <code>import(..., { with: { type: "json" } })</code> straight from
+                        <code>/json/v13/definitions.json</code>.</p>
+                </a>
+                <a class="tile" href="./dist/v13/min.js"><span class="num">03 · BROWSER GLOBAL</span>
+                    <h3>Built module</h3>
+                    <p>Load <code>/dist/v13/min.js</code> to register
+                        <code>ks.declarative.definitions</code> (<code>meta</code> + <code>data</code>).</p>
+                </a>
+            </div>
+        </section>
+
+        <section style="margin:30px 0">
+            <div class="eyebrow">Included families</div>
+            <div style="margin-top:10px">
+                <span class="tag">table</span><span class="tag">select</span><span class="tag">dataList</span><span
+                    class="tag">searchInput</span><span class="tag">form</span><span class="tag">accordion</span><span
+                    class="tag">card</span><span class="tag">list</span><span class="tag">menu</span><span
+                    class="tag">htmlPage</span>
+            </div>
+        </section>
+
         <section>
             <div class="eyebrow">Follow the chapters</div>
             <h2>One idea at a time.</h2>
@@ -64,7 +129,7 @@
                     <p>First choose the control. Then choose its variation.</p>
                 </a><a class="tile" href="./02-the-common-contract.html"><span class="num">CHAPTER 02</span>
                     <h3>One common contract</h3>
-                    <p>Meet the three keys every definition shares.</p>
+                    <p>See how <code>baseFromSpec</code> and <code>instructions-type</code> describe a variation.</p>
                 </a><a class="tile" href="./03-body-only.html"><span class="num">CHAPTER 03</span>
                     <h3>Follow bodyOnly</h3>
                     <p>Read one real definition without getting lost.</p>
@@ -76,14 +141,14 @@
                 </a><a class="tile" href="./05-the-definition-library.html"><span class="num">CHAPTER 05</span>
                     <h3>The definition library</h3>
                     <p>See the actual control families and variations.</p>
-                </a><a class="tile" href="./monaco/v1/index.html"><span class="num">EXPLORER</span>
+                </a><a class="tile" href="./monaco/v17/raka/"><span class="num">EXPLORER · V17</span>
                     <h3>Open the studio</h3>
-                    <p>Explore the definitions in the existing editor.</p>
+                    <p>Auto-select controls, copy keys, and inspect live <code>v13</code> definitions.</p>
                 </a></div>
         </section>
         <div class="callout"><strong>Keep this thought:</strong> A definition does not try to be the table itself. It
-            describes which starting spec, which instructions, and which options belong to a particular table variation.
-        </div>
+            is a pure recipe naming which optional starting skeleton (<code>baseFromSpec</code>) and ordered steps
+            (<code>instructions-type</code>) build that variation.</div>
     </main>
     <footer class="footer">KeshavSoft · declarative-definitions · <a
             href="https://github.com/keshavsoft/declarative-definitions">View repository</a></footer>

@@ -371,7 +371,7 @@ var e = {
 // src/v13/meta.js
 t = {
 	name: "declarative-definitions",
-	version: "1.12.1"
+	version: "1.13.2"
 }, 
 // src/v13/register.js
 n = (e) => {
