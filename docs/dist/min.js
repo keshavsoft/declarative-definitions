@@ -186,7 +186,11 @@ var e = {
 					key: "options-search-showLabel"
 				}
 			]
-		}
+		},
+		bodyOnlyNoBase: { "instructions-type": [{
+			type: "single",
+			key: "buildBody"
+		}] }
 	},
 	select: {
 		simple: {
@@ -363,14 +367,20 @@ var e = {
 			key: "insertMenuById"
 		}]
 	} }
-}, t = {
+}, 
+// src/v13/meta.js
+t = {
 	name: "declarative-definitions",
 	version: "1.12.1"
-}, n = (e) => {
+}, 
+// src/v13/register.js
+n = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.definitions = {
 		meta: t,
 		data: e
 	});
-}, r = e;
+}, 
+// src/v13/index.js
+r = e;
 n(e);
 export { r as default, e as definitions, t as meta };
