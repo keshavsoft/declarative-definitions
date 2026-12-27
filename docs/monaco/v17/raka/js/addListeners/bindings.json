@@ -1,18 +1,13 @@
 [
   {
-    "targetId": "showSubKeysButtonId",
-    "event": "click",
+    "targetId": "mainKeySelect",
+    "event": "change",
     "action": "showSubKeys"
   },
   {
-    "targetId": "showDefinitionsButtonId",
-    "event": "click",
+    "targetId": "subKeySelect",
+    "event": "change",
     "action": "showDefinition"
-  },
-  {
-    "targetId": "showSelectedJsonId",
-    "event": "click",
-    "action": "copyHeadingLabel"
   },
   {
     "targetId": "copySelectedJsonButtonId",

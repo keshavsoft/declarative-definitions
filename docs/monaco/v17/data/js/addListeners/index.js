@@ -2,44 +2,43 @@ const showSubKeys = (inDefinition) => {
     const keys = Object.keys(inDefinition);
 
     window.ks.jsonRenderers.build.simple.render({
-        type: "selectOptionsOnly", raka: keys,
-        targetHtmlId: "subKeySelect"
+        type: 'selectOptionsOnly',
+        raka: keys,
+        targetHtmlId: 'subKeySelect'
     });
 };
 
-const showSubKeysButton = (editorInstances) => {
-    const renderButton = document.getElementById("showSubKeysButtonId");
+const showSubKeysButton = (editorInstances, definitions) => {
+    const renderButton = document.getElementById('showSubKeysButtonId');
 
-    renderButton.addEventListener("click", () => {
-        const select = document.getElementById("mainKeySelect");
-        const specJson = JSON.parse(editorInstances?.definitions?.getValue());
-        const mainKeyJson = specJson[select.value];
+    renderButton.addEventListener('click', () => {
+        const select = document.getElementById('mainKeySelect');
+        const mainKeyJson = definitions?.[select.value];
+        if (!mainKeyJson) return;
 
         showSubKeys(mainKeyJson);
 
-        editorInstances.definitions.setValue(JSON.stringify(mainKeyJson));
+        editorInstances.definitions.setValue(JSON.stringify(mainKeyJson, null, 2));
     });
 };
 
-const showDefinitionsButton = (editorInstances) => {
-    const renderButton = document.getElementById("showDefinitionsButtonId");
+const showDefinitionsButton = (editorInstances, definitions) => {
+    const renderButton = document.getElementById('showDefinitionsButtonId');
 
-    renderButton.addEventListener("click", () => {
-        const subKey = document.getElementById("subKeySelect");
+    renderButton.addEventListener('click', () => {
+        const mainKey = document.getElementById('mainKeySelect')?.value;
+        const subKey = document.getElementById('subKeySelect')?.value;
 
-        const specJson = JSON.parse(editorInstances?.definitions?.getValue());
-
-        const toShowDefinition = specJson[subKey.value];
+        const toShowDefinition = definitions?.[mainKey]?.[subKey];
+        if (!toShowDefinition) return;
 
         editorInstances.definitions.setValue(JSON.stringify(toShowDefinition, null, 2));
-        // showSubKeys(mainKeyJson);
     });
 };
 
-const startFunc = (editorInstances) => {
-
-    showSubKeysButton(editorInstances);
-    showDefinitionsButton(editorInstances);
+const startFunc = (editorInstances, definitions) => {
+    showSubKeysButton(editorInstances, definitions);
+    showDefinitionsButton(editorInstances, definitions);
 };
 
 export default startFunc;

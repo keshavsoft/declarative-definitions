@@ -194,9 +194,9 @@
       <a class="brand" href="../index.html">KeshavSoft <span>/ definitions</span></a>
       <nav class="toplinks">
         <a href="../index.html">← Story Home</a>
-        <a href="./v16/raka/index.html" class="highlight" style="display:inline-flex;align-items:center;gap:6px;">
+        <a href="./v17/raka/" class="highlight" style="display:inline-flex;align-items:center;gap:6px;">
           <span class="live-signal" aria-hidden="true"></span>
-          Launch V16 (Latest) ↗
+          Launch V17 (Latest) ↗
         </a>
         <a class="icon-link" href="https://github.com/keshavsoft/declarative-definitions" target="_blank"
           rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub">
@@ -219,32 +219,52 @@
   <main class="wrap">
     <section class="hero">
       <span class="hero-note">Monaco Explorers · Latest First</span>
-      <div class="eyebrow" style="margin-top: 12px;">Latest First · Synced With v11 Definitions</div>
+      <div class="eyebrow" style="margin-top: 12px;">Latest First · Synced With v13 Definitions</div>
       <h1>From Storybook Tours <span class="highlight">to Developer Precision.</span></h1>
-      <p class="lead">Ordered newest to oldest—starting from V16 and V15 synced with
-        <code>docs/json/v11/definitions.json</code> down to the earliest V1 prototype.
+      <p class="lead">Ordered newest to oldest—starting from V17 and V16 synced with
+        <code>docs/json/v13/definitions.json</code> down to the earliest V1 prototype.
       </p>
     </section>
 
     <div class="version-grid">
-      <!-- V16 (Latest) -->
+      <!-- V17 (Latest) -->
       <div class="version-card is-latest">
         <div>
           <span class="version-badge badge-latest">
             <span class="live-signal" aria-hidden="true"></span>
             Version 17 · Latest
           </span>
-          <h3>V16 · Instruction-Type Links</h3>
-          <p>Loads <code>v11/definitions.json</code> in <code>raka</code> and uses the dedicated
-            <code>instructionTypeButtons</code> module to generate <code>key</code> + <code>type</code>
-            buttons that open <code>declarative-instructions-single</code> with query params.
+          <h3>V17 · Auto-Select &amp; Live Summaries</h3>
+          <p>Loads <code>v13/definitions.json</code> from a single source-of-truth URL in <code>js/index.js</code>,
+            updates sub-keys and definitions automatically on dropdown <code>change</code> via
+            <code>dom-primitive-bindings</code>, and adds summary footers inside both editors.
           </p>
         </div>
         <div class="version-footer">
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="./v16/raka/index.html" style="font-weight: 800; color: #166534;">Open Raka →</a>
-            <a href="./v16/poka/index.html" style="font-weight: 600; color: #0284c7;">Poka</a>
-            <a href="./v16/data/index.html" style="font-weight: 600; color: #0284c7;">Data</a>
+            <a href="./v17/raka/" style="font-weight: 800; color: #166534;">Open Raka →</a>
+            <a href="./v17/poka/" style="font-weight: 600; color: #0284c7;">Poka</a>
+            <a href="./v17/data/" style="font-weight: 600; color: #0284c7;">Data</a>
+          </div>
+          <span class="pill">/monaco/v17/</span>
+        </div>
+      </div>
+
+      <!-- V16 -->
+      <div class="version-card">
+        <div>
+          <span class="version-badge badge-v16">Version 16</span>
+          <h3>V16 · Instruction-Type Links</h3>
+          <p>Loads <code>v13/definitions.json</code> in <code>raka</code> with a single footer source URL,
+            <code>bindings.json</code> + orchestration-only <code>actions.js</code>, and <code>key</code> +
+            <code>type</code> buttons that open <code>declarative-instructions-single</code> with query params.
+          </p>
+        </div>
+        <div class="version-footer">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="./v16/raka/" style="font-weight: 800; color: #1d4ed8;">Open Raka →</a>
+            <a href="./v16/poka/" style="font-weight: 600; color: #0284c7;">Poka</a>
+            <a href="./v16/data/" style="font-weight: 600; color: #0284c7;">Data</a>
           </div>
           <span class="pill">/monaco/v16/</span>
         </div>
@@ -399,8 +419,9 @@
     </div><!-- /version-grid -->
 
     <div class="callout" style="margin-top: 32px;">
-      <strong>Architectural Takeaway:</strong> Whether you use <strong>V16</strong> with live instruction-type links,
-      <strong>V16</strong> with <code>baseFromSpec</code> navigation, or earlier explorers, every version reads from the
+      <strong>Architectural Takeaway:</strong> Whether you use <strong>V17</strong> with instant dropdown auto-select
+      and editor summary footers, <strong>V16</strong> with live instruction-type links and
+      <code>baseFromSpec</code> navigation, or earlier explorers, every version reads from the
       same declarative definitions blueprint.
     </div>
   </main>

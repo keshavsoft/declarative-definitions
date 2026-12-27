@@ -1,7 +1,14 @@
 import readSelectedKeys from './dom/readSelectedKeys.js';
 import renderSelectedHeading from './dom/renderSelectedHeading.js';
 import renderSubKeyOptions from './dom/renderSubKeyOptions.js';
-import copyHeadingLabel from './copyHeadingLabel/index.js';
+import renderEditorFooter from './dom/renderEditorFooter.js';
+import setOpenSpecBaseState from './dom/setOpenSpecBaseState.js';
+import setCopyJsonState from './dom/setCopyJsonState.js';
+import {
+    summarizeEmptySelection,
+    summarizeMainKey,
+    summarizeDefinition
+} from './summarize/selectionSummary.js';
 import copySelectedJson from './copySelectedJson/index.js';
 import openSpecBase from './openSpecBase/index.js';
 import {
@@ -9,31 +16,67 @@ import {
     renderInstructionTypeButtons
 } from './instructionTypeButtons/index.js';
 
-export const createActions = (editorInstances, definitions) => ({
-    showSubKeys: () => {
-        const { mainKey } = readSelectedKeys();
-        const mainKeyJson = definitions?.[mainKey];
-        if (!mainKeyJson) return;
+export const createActions = (editorInstances, definitions) => {
+    const resetToEmpty = () => {
+        renderSelectedHeading();
+        clearInstructionTypeButtons();
+        renderSubKeyOptions(null);
+        setOpenSpecBaseState(false);
+        setCopyJsonState(false);
+        editorInstances.selectedJson.setValue('{}');
+        renderEditorFooter('selectedEditorFooter', summarizeEmptySelection());
+    };
 
+    const showMainKeyOverview = (mainKey, mainKeyJson) => {
         renderSelectedHeading(mainKey);
         clearInstructionTypeButtons();
-        renderSubKeyOptions(mainKeyJson);
+        setOpenSpecBaseState(false);
+        setCopyJsonState(true);
         editorInstances.selectedJson.setValue(JSON.stringify(mainKeyJson, null, 2));
-    },
+        renderEditorFooter('selectedEditorFooter', summarizeMainKey(mainKey, mainKeyJson));
+    };
 
-    showDefinition: () => {
-        const { mainKey, subKey } = readSelectedKeys();
-        const definition = definitions?.[mainKey]?.[subKey];
-        if (!definition) return;
+    return {
+        showSubKeys: () => {
+            const { mainKey } = readSelectedKeys();
+            const mainKeyJson = definitions?.[mainKey];
 
-        renderSelectedHeading(mainKey, subKey);
-        editorInstances.selectedJson.setValue(JSON.stringify(definition, null, 2));
-        renderInstructionTypeButtons(definition['instructions-type']);
-    },
+            if (!mainKeyJson) {
+                resetToEmpty();
+                return;
+            }
 
-    copyHeadingLabel: (event) => copyHeadingLabel(event),
-    copySelectedJson: () => copySelectedJson(editorInstances),
-    openSpecBase: () => openSpecBase(editorInstances)
-});
+            renderSubKeyOptions(mainKeyJson);
+            showMainKeyOverview(mainKey, mainKeyJson);
+        },
+
+        showDefinition: () => {
+            const { mainKey, subKey } = readSelectedKeys();
+            const mainKeyJson = definitions?.[mainKey];
+
+            if (!mainKeyJson) {
+                resetToEmpty();
+                return;
+            }
+
+            const definition = mainKeyJson?.[subKey];
+
+            if (!definition) {
+                showMainKeyOverview(mainKey, mainKeyJson);
+                return;
+            }
+
+            renderSelectedHeading(mainKey, subKey);
+            setOpenSpecBaseState(Boolean(definition?.baseFromSpec?.trim()));
+            setCopyJsonState(true);
+            editorInstances.selectedJson.setValue(JSON.stringify(definition, null, 2));
+            renderInstructionTypeButtons(definition['instructions-type']);
+            renderEditorFooter('selectedEditorFooter', summarizeDefinition(mainKey, subKey, definition));
+        },
+
+        copySelectedJson: () => copySelectedJson(editorInstances),
+        openSpecBase: () => openSpecBase(editorInstances)
+    };
+};
 
 export default createActions;

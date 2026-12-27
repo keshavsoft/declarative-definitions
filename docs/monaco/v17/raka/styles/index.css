@@ -8,6 +8,16 @@ body {
     min-height: 0;
 }
 
+.min-w-0 {
+    min-width: 0;
+}
+
+.editor-grid {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
 .editor-card {
     display: flex;
     flex-direction: column;
@@ -23,6 +33,7 @@ body {
 
 .editor-heading {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
@@ -33,6 +44,50 @@ body {
     font-weight: 600;
 }
 
+.copy-key-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid #d7deea;
+    border-radius: 0.45rem;
+    background: #f5f8fd;
+    color: #1f2d3d;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.copy-key-pill:hover,
+.copy-key-pill:focus-visible {
+    border-color: #8bb5ff;
+    background: #e9f2ff;
+    color: #0d6efd;
+    outline: none;
+}
+
+.copy-key-pill.is-copied {
+    border-color: #86efac;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.copy-key-pill-icon {
+    width: 0.82em;
+    height: 0.82em;
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+.copy-key-separator {
+    margin: 0 0.35rem;
+    color: #8c99ad;
+    font-weight: 400;
+}
+
 .editor-heading .btn {
     padding: 0.25rem 0.65rem;
     font-size: 0.8rem;
@@ -40,6 +95,7 @@ body {
 }
 
 .instruction-type-bar {
+    flex-shrink: 0;
     padding: 0.55rem 1rem;
     border-bottom: 1px solid #edf0f4;
     background: #fbfcfe;
@@ -93,6 +149,7 @@ body {
 
 .editor-controls {
     display: flex;
+    flex-shrink: 0;
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.75rem 1rem;
@@ -121,13 +178,33 @@ body {
 }
 
 .editor-host {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     width: 100%;
     min-height: 0;
+    overflow: hidden;
 }
 
 .definitions-editor-host {
     min-height: 0;
+}
+
+.editor-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-top: 1px solid #edf0f4;
+    background: #fbfcfe;
+    color: #566276;
+    font-size: 0.78rem;
+}
+
+.editor-footer strong {
+    color: #1f2d3d;
+    font-weight: 600;
 }
 
 @media (max-width: 575.98px) {
