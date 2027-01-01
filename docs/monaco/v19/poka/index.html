@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Table Assembly · V19 Poka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background: #f5f7fb;
+        }
+
+        .stage {
+            border: 1px solid #dce2ea;
+            border-radius: 0.75rem;
+            background: #fff;
+            box-shadow: 0 8px 24px rgb(31 45 61 / 6%);
+        }
+
+        #stepButtons .btn.is-applied {
+            border-color: #86efac;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        #tablePreview {
+            min-height: 180px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container-fluid p-3">
+        <header class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+            <div>
+                <h1 class="h4 mb-1">Table Assembly · V19</h1>
+                <p id="recipeLabel" class="text-secondary small mb-0">Waiting for a definition from Raka…</p>
+            </div>
+            <a class="btn btn-outline-secondary btn-sm" href="../raka/" target="_blank" rel="noopener noreferrer">
+                Open Raka
+            </a>
+        </header>
+
+        <section class="stage p-3 mb-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                <div>
+                    <h2 class="h6 mb-1">Apply definition steps</h2>
+                    <p class="text-secondary small mb-0">Each button runs its real instruction, including the two-dimensional body step.</p>
+                </div>
+                <button id="resetButton" class="btn btn-outline-secondary btn-sm" type="button" disabled>
+                    Reset table
+                </button>
+            </div>
+            <div id="stepButtons" class="d-flex flex-wrap gap-2" aria-label="Table definition steps"></div>
+        </section>
+
+        <section class="stage p-3">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <h2 class="h6 mb-0">Rendered table</h2>
+                <span id="status" class="small text-secondary" role="status">Waiting for Raka…</span>
+            </div>
+            <div id="tablePreview"></div>
+        </section>
+    </main>
+
+    <script type="module"
+        src="https://keshavsoft.github.io/json-renderers-run-instructions-steps/dist/v17/min.js"></script>
+    <script type="module" src="https://keshavsoft.github.io/json-to-dom/dist/v42/min.js"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+html,
+body {
+    height: 100%;
+    background: #f5f7fb;
+}
+
+.min-h-0 {
+    min-height: 0;
+}
+
+.editor-grid {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.editor-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #dce2ea;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(31 45 61 / 6%);
+}
+
+.editor-controls,
+.editor-heading,
+.editor-footer {
+    flex-shrink: 0;
+    padding: 0.7rem 1rem;
+}
+
+.editor-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    border-bottom: 1px solid #edf0f4;
+    background: #fbfcfe;
+}
+
+.editor-controls label {
+    color: #566276;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.editor-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 50px;
+    border-bottom: 1px solid #e7ebf0;
+    font-weight: 600;
+}
+
+.editor-badge {
+    padding: 0.25rem 0.55rem;
+    border: 1px solid #e3eaf5;
+    border-radius: 999px;
+    background: #f5f8fd;
+    color: #61718a;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.editor-host {
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.editor-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    border-top: 1px solid #edf0f4;
+    background: #fbfcfe;
+    color: #566276;
+    font-size: 0.78rem;
+}
+
+@media (max-width: 991.98px) {
+    .editor-grid {
+        overflow: auto;
+        gap: 1rem;
+    }
+
+    .editor-grid > div {
+        min-height: 62vh;
+    }
+}

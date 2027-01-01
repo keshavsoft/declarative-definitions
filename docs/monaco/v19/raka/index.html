@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Declarative Table Studio · V19</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./styles/index.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container-fluid p-3 d-flex flex-column vh-100">
+        <header class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 flex-shrink-0">
+            <div>
+                <h1 class="h4 mb-1">Declarative Table Studio · V19</h1>
+                <p class="text-secondary small mb-0">Choose a table recipe, provide columns and rows, then assemble each section one step at a time.</p>
+            </div>
+            <a class="btn btn-outline-secondary btn-sm" href="../../">All Monaco versions</a>
+        </header>
+
+        <section class="row gx-3 editor-grid">
+            <div class="col-lg-6 d-flex min-h-0">
+                <div class="editor-card">
+                    <div class="editor-controls">
+                        <label for="definitionSelect">Table definition</label>
+                        <select id="definitionSelect" class="form-select" aria-label="Choose a table definition"></select>
+                    </div>
+                    <div class="editor-heading">
+                        <span>Selected definition</span>
+                        <span class="editor-badge">JSON · V13</span>
+                    </div>
+                    <div id="definitionEditor" class="editor-host" aria-label="Selected definition JSON editor"></div>
+                    <div class="editor-footer">
+                        <span>Recipe only — the generated table appears in Poka.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 d-flex min-h-0">
+                <div class="editor-card">
+                    <div class="editor-heading">
+                        <span>Table input data</span>
+                        <span class="editor-badge">INPUT JSON</span>
+                    </div>
+                    <div id="dataEditor" class="editor-host" aria-label="Table columns and rows JSON editor"></div>
+                    <div class="editor-footer">
+                        <span id="status" role="status">Columns feed the sections; data rows feed the body.</span>
+                        <button id="renderButton" class="btn btn-primary btn-sm" type="button" disabled>
+                            Render in Poka
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.require = {
+            paths: {
+                vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'
+            }
+        };
+        window.MonacoEnvironment = {
+            getWorkerUrl: function () {
+                const workerMain = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js';
+                const workerSource = "self.MonacoEnvironment = { baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/' }; importScripts('" + workerMain + "');";
+                return 'data:text/javascript;charset=utf-8,' + encodeURIComponent(workerSource);
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

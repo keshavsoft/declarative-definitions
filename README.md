@@ -12,7 +12,9 @@ Zero-dependency JSON recipes that describe **how** to assemble UI components for
 ## Quick Links
 
 - **Docs (GitHub Pages):** [https://keshavsoft.github.io/declarative-definitions/](https://keshavsoft.github.io/declarative-definitions/)
-- **Interactive Explorer (V17 · Latest):** [docs/monaco/v17/raka/](./docs/monaco/v17/raka/)
+- **Interactive Table Studio (V19 · Latest):** [docs/monaco/v19/raka/](./docs/monaco/v19/raka/)
+- **Table Sections Walkthrough (V18):** [docs/monaco/v18/raka/](./docs/monaco/v18/raka/)
+- **Interactive Explorer (V17):** [docs/monaco/v17/raka/](./docs/monaco/v17/raka/)
 - **All Monaco Versions:** [docs/monaco/](./docs/monaco/)
 - **Live JSON (`v13`):** [https://keshavsoft.github.io/declarative-definitions/json/v13/definitions.json](https://keshavsoft.github.io/declarative-definitions/json/v13/definitions.json)
 - **npm:** [https://www.npmjs.com/package/declarative-definitions](https://www.npmjs.com/package/declarative-definitions)
